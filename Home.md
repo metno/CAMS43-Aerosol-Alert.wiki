@@ -10,10 +10,16 @@ The aerocom-tools need a yearly file per variable. The code therefore always pre
 * nco >= version 4.7 (earlier versions need small adjustments in the code; --trd switch)
 * cdo >= version 1.9 (earlier versions might work as well)
 * 32GB RAM
-* storage of ~1.8 TB per year (download is ~0.5 TB, unpacked data is ~0.6 TB, interpolated data is ~0.7 TB)
+* storage of ~1.7 TB per year (download is ~0.5 TB, unpacked data (for midnight forecast only) is ~0.5 TB, interpolated data is ~0.7 TB). Note that netcdf4 file compression cannot be used since that leads to a 6 times longer file preparation time
 
 
 
-# steps to be done
+# general steps to be done
+* download forecast data from ECMWF
+* unpack (netcdf packing is file specific; see [system description](https://github.com/metno/CAMS43-Aerosol-Alert/wiki/(more)-detailed-System-description) for details.
+* interpolate to common grid (grid can change within a year; climatology grid might be different)
+* create climatology on common grid
+* prepare yearly file of all used variables (see [system description](https://github.com/metno/CAMS43-Aerosol-Alert/wiki/(more)-detailed-System-description) for details).
+* calculate alert
 
 You might want to continue with a more detailed [system description](https://github.com/metno/CAMS43-Aerosol-Alert/wiki/(more)-detailed-System-description).
